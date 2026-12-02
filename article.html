@@ -10,6 +10,9 @@
 </head>
 
 <body>
+    <div class="home-trigger">
+    <a href="#home">Back To Top</a>
+</div>
 
     <header id="home">
         <div class="brand">
@@ -28,14 +31,9 @@
     <main>
 
         <article class="article-page">
-            <a href="index.html" class="back-link">← Back to GAMERIM</a>
+            <a href="index.html" class="back-link">← Back Home</a>
 
             <p class="article-category">GAMING COMMUNITIES</p>
-
-            <h2>
-                Beyond the Screen: How Gaming Communities
-                Shape Identity and Belonging
-            </h2>
 
             <p class="article-meta">COMING SOON · GAMERIM</p>
 
@@ -54,6 +52,50 @@
         <p>GAMERIM</p>
     </footer>
 
+    <script>
+    let hideTimer;
+    const button = document.querySelector(".home-trigger");
+
+    function checkScroll() {
+        document.body.classList.toggle("scrolled", window.scrollY > 100);
+
+        if (window.scrollY <= 100) {
+            button.classList.remove("show");
+            clearTimeout(hideTimer);
+        }
+    }
+
+    window.addEventListener("scroll", checkScroll);
+    checkScroll();
+
+    document.addEventListener("mousemove", function (event) {
+        if (window.scrollY > 100 && event.clientY <= 5) {
+            button.classList.add("show");
+
+            clearTimeout(hideTimer);
+
+            hideTimer = setTimeout(function () {
+                button.classList.remove("show");
+            }, 3000);
+        }
+    });
+
+    document.addEventListener("touchstart", function () {
+        if (window.scrollY <= 100) {
+            button.classList.remove("show");
+            clearTimeout(hideTimer);
+            return;
+        }
+
+        button.classList.add("show");
+
+        clearTimeout(hideTimer);
+
+        hideTimer = setTimeout(function () {
+            button.classList.remove("show");
+        }, 3000);
+    });
+</script>
 </body>
 
 </html>
