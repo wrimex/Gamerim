@@ -12,6 +12,9 @@
 \</head>
 
 \<body>
+    <div class="home-trigger">
+    <a href="#home">Back To Top</a>
+</div>
 
 
 <header id="home">
@@ -20,45 +23,43 @@
         <p>VIDEO GAMES · GAMERS · SUBCULTURE</p>
     </div>
     <nav>
-    <a href="#home">Home</a>
-    <a href="#articles">Articles</a>
     <a href="#topics">Topics</a>
+    <a href="#articles">Articles</a>
+    <div class="dropdown">
     <a href="#about">About</a>
+
+    <div class="dropdown-menu">
+        <a href="#about">GAMERIM</a>
+        <a href="#author">THE AUTHOR</a>
+        <a href="#contact">CONTACT</a>
+    </div>
+</div>
 
 </nav>
 </header>
 
 <main>
 
-    <section class="intro">
-        <h2>The social world of video games.</h2>
-
-        <p>
-            Exploring the relationships between gamers,
-            gaming corporations, digital communities,
-            and the culture surrounding video games.
-        </p>
-    </section>
 
     <section class="topics" id="topics">
         <h2>Explore Topics</h2>
 
         <div class="topic-grid">
 
-            <div class="topic">
-                <h3>Gaming Communities</h3>
-                <p>Identity, belonging, interaction, and player culture.</p>
-            </div>
+    <a href="communities.html" class="topic">
+        <h3>Gaming Communities</h3>
+        <p>Identity, belonging, interaction, and player culture.</p>
+    </a>
 
-            <div class="topic">
-                <h3>Gaming Corporations</h3>
-                <p>Power, business, labor, and the gaming industry.</p>
-            </div>
+    <a href="corporations.html" class="topic">
+        <h3>Gaming Corporations</h3>
+        <p>Power, business, labor, and the gaming industry.</p>
+    </a>
 
-            <div class="topic">
-                <h3>Digital Culture</h3>
-                <p>Technology, society, and everyday gaming life.</p>
-            </div>
+    <a href="digital-culture.html" class="topic">
+        <h3>Digital Culture</h3>
+        <p>Technology, society, and everyday gaming life.</p>
+    </a>
 
         </div>
     </section>
@@ -72,17 +73,10 @@
         <p class="article-category">GAMING COMMUNITIES</p>
 
      <h3>
-        <a href="article.html">
-        Beyond the Screen: How Gaming Communities Shape Identity and Belonging
-         </a>
+        First Article in the writing... Coming soon 4.12.2026
+    
     </h3>
 
-        <p>
-            Online gaming is more than entertainment.
-            It is a social space where identities are formed,
-            friendships develop, and communities create
-            their own cultures and rules.
-        </p>
 
         <p class="article-meta">Coming Soon · GAMERIM</p>
 
@@ -97,39 +91,40 @@
     <h3>GAMERIM</h3>
 
     <p>
-        GAMERIM is a space dedicated to exploring video games
-        through a sociological lens.
+    GAMERIM is a personal blog where I explore video games through three main topics: communities, corporations, and digital culture.
 
-        From gaming communities and player identities to
-        corporate power and digital culture, we examine
-        how video games shape — and are shaped by — society.
+    As for the name, I chose RIM for the pun... It's a different spelling of my name, but it’s also the opposite of “the centre”.
+
+    I liked this idea because I want to look at video games beyond the games themselves, connecting them to people, companies, and different parts of our everyday lives. After all, they overlap, connect, and shape one another.
     </p>
 
-    <div class="author">
+    <div class="author" id="author">
+        
 
         <h2>The Author</h2>
 
         <h3>Reem Hamdan</h3>
 
-        <p>
-            Reem Hamdan is the founder and editor of GAMERIM.
-            Her work explores video games through a sociological lens,
-            examining gaming communities, identity, digital culture,
-            and the relationship between players and corporations.
+        <p> 
+            Hi there! I'm an MA student in Sociology, with a BA in the same field and a not-so-secret love for video games.
+
+            I'm fascinated by gaming communities, player experiences, and the companies shaping the industry.
+
+            GAMERIM is where I bring together academic interests, personal observations, and probably an unhealthy amount of gaming-related opinions.
+
+        Consider this my little corner to yap about my thoughts, share my questions, and analyse all things video games.
         </p>
 
     </div>
 
-    <div class="contact">
+    <div class="contact" id="contact">
 
         <h2>Contact</h2>
 
         <p>
             Have a question, an idea, or an interesting perspective
-            to share? GAMERIM welcomes conversations about video
-            games, society, and culture.
+            to share?
         </p>
-
     <p>Get in touch: <a href="mailto:reeemhamdan@outlook.com
 ">reeemhamdan@outlook.com
 </a>
@@ -144,6 +139,61 @@
     <p>© 2026 Reem Hamdan. All rights reserved.</p>
 </footer>
 
+<script>
+    let hideTimer;
+    const button = document.querySelector(".home-trigger");
+
+    function checkScroll() {
+        document.body.classList.toggle("scrolled", window.scrollY > 100);
+
+        if (window.scrollY <= 100) {
+            button.classList.remove("show");
+            clearTimeout(hideTimer);
+        }
+    }
+
+    window.addEventListener("scroll", checkScroll);
+    checkScroll();
+
+    document.addEventListener("mousemove", function (event) {
+        if (window.scrollY > 100 && event.clientY <= 5) {
+            button.classList.add("show");
+
+            clearTimeout(hideTimer);
+
+            hideTimer = setTimeout(function () {
+                button.classList.remove("show");
+            }, 3000);
+        }
+    });
+
+    document.addEventListener("touchstart", function () {
+        if (window.scrollY <= 100) {
+            button.classList.remove("show");
+            clearTimeout(hideTimer);
+            return;
+        }
+
+        button.classList.add("show");
+
+        clearTimeout(hideTimer);
+
+        hideTimer = setTimeout(function () {
+            button.classList.remove("show");
+        }, 3000);
+    });
+        /* MOBILE ABOUT DROPDOWN */
+
+    const dropdown = document.querySelector(".dropdown");
+    const dropdownLink = dropdown.querySelector(":scope > a");
+
+    dropdownLink.addEventListener("click", function (event) {
+        if (window.innerWidth <= 768) {
+            event.preventDefault();
+            dropdown.classList.toggle("open");
+        }
+    });
+</script>
 \</body>
 
 \</html>
