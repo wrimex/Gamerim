@@ -558,3 +558,10 @@ nav {
     justify-content: flex-start;
     gap: 25px;
 }
+
+.page-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #873d4b;
+    margin-bottom: 5px;
+}
