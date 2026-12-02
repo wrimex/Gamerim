@@ -52,8 +52,7 @@ nav a:hover {
 
 main {
     max-width: 1000px;
-    margin: 10px auto;
-}
+    margin: 100px auto;
 }
 
 section {
@@ -557,11 +556,4 @@ nav {
     flex-wrap: nowrap;
     justify-content: flex-start;
     gap: 25px;
-}
-
-.page-label {
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #873d4b;
-    margin-bottom: 5px;
 }
