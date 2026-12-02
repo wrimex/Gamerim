@@ -1,0 +1,385 @@
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f8f7f4;
+    color: #222222;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.7;
+    padding: 40px 8%;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #dddddd;
+}
+
+header h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    letter-spacing: 5px;
+    font-weight: normal;
+    color: #873d4b;
+}
+
+/* NAVIGATION */
+
+nav a {
+    text-decoration: none;
+    color: #333333;
+    margin-left: 25px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #873d4b;
+}
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 1000px;
+    margin: 100px auto;
+}
+
+section {
+    margin-bottom: 100px;
+}
+
+section h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+section p {
+    font-size: 17px;
+    max-width: 650px;
+    color: #555555;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #dddddd;
+    padding-top: 25px;
+    margin-top: 60px;
+    font-size: 12px;
+    color: #777777;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+/* TOPIC CATEGORIES */
+
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.topic {
+    padding: 35px;
+    border: none;
+    border-top: 2px solid #873d4b;
+    background-color: #ffffff;
+    transition: 0.3s ease;
+}
+
+.topic:hover {
+    border-color: #873d4b;
+    transform: translateY(-4px);
+}
+
+.topic h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.topic p {
+    font-size: 14px;
+    color: #666666;
+}
+/* INTRODUCTION */
+
+.intro {
+    padding: 60px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+.intro h2 {
+    font-size: 48px;
+    max-width: 700px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.intro p {
+    font-size: 18px;
+    max-width: 600px;
+    line-height: 1.8;
+}
+/* LATEST ARTICLES */
+
+.articles {
+    padding: 60px 0;
+    border-top: 1px solid #dddddd;
+}
+
+.articles h2 {
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.articles p {
+    font-size: 16px;
+}
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 25px 5%;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    nav a {
+        margin-left: 0;
+        margin-right: 15px;
+    }
+
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intro h2 {
+        font-size: 36px;
+    }
+
+    section h2 {
+        font-size: 30px;
+    }
+
+}
+/* SMOOTH SCROLLING */
+
+html {
+    scroll-behavior: smooth;
+}
+/* FEATURED ARTICLE */
+
+.featured-article {
+    margin-top: 35px;
+    padding: 35px;
+    background-color: #ffffff;
+    border-left: 3px solid #873d4b;
+    max-width: 800px;
+}
+
+.article-category {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #873d4b;
+    margin-bottom: 20px;
+}
+
+.featured-article h3 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.featured-article p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.article-meta {
+    margin-top: 25px;
+    font-size: 11px !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #873d4b !important;
+}
+/* BRAND DESCRIPTOR */
+
+.brand p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #777777;
+    margin-top: 5px;
+}
+/* ARTICLE TITLE LINK */
+
+.featured-article h3 a {
+    text-decoration: none;
+    color: #222222;
+    transition: color 0.3s ease;
+}
+
+.featured-article h3 a:hover {
+    color: #873d4b;
+}
+/* ARTICLE PAGE */
+
+.article-page {
+    max-width: 750px;
+    margin: 80px auto;
+}
+
+.article-page h2 {
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: normal;
+    line-height: 1.3;
+    margin: 25px 0;
+}
+
+.article-page hr {
+    border: none;
+    border-top: 1px solid #dddddd;
+    margin: 35px 0;
+}
+
+.article-page > p:last-child {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #555555;
+}
+/* BACK TO HOMEPAGE LINK */
+
+.back-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #777777;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #873d4b;
+}
+/* ABOUT THE AUTHOR */
+
+.author {
+    padding: 50px 0;
+    border-top: none;
+}
+
+.author h3 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: normal;
+    color: #873d4b;
+    margin: 10px 0 0;
+}
+
+.author p {
+    max-width: 650px;
+    font-size: 16px;
+    line-height: 1.9;
+}
+.contact a {
+    color: #873d4b;
+    text-decoration: none;
+}
+
+.contact a:hover {
+    color: #642b36;
+    text-decoration: underline;
+}
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 25px 5%;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 25px;
+        text-align: center;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+}
+@media (max-width: 768px) {
+
+    .intro h2 {
+        font-size: 32px;
+    }
+
+    .article-page h2 {
+        font-size: 32px;
+    }
+
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+@media (max-width: 768px) {
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .brand h1 {
+        font-size: 30px;
+    }
+
+    .brand p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+}
+.about > h3 {
+    font-family: Georgia, serif;
+    color: #873d4b;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.contact h2 {
+    margin-bottom: 0px;
+}
+
+.contact p {
+    margin-top: 0;
+}
