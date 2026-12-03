@@ -10,57 +10,227 @@
 
 <body>
 
+    <!-- HEADER -->
+
     <header id="home">
+
         <div class="brand">
             <h1>GAMERIM</h1>
-            <p>VIDEO GAMES · SOCIETY · CULTURE</p>
+            <p>GAMING SUBCULTURE · BLOG</p>
         </div>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="index.html#topics">Topics</a>
-            <a href="index.html#articles">Articles</a>
-            <a href="index.html#about">About</a>
-        </nav>
+        <div class="publication-note">
+            <p>New article every Friday.</p>
+        </div>
+
     </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="main-nav">
+
+        <!-- TOPICS DROPDOWN -->
+        <div class="dropdown">
+            <a href="#" class="dropdown-trigger">TOPICS</a>
+
+            <div class="dropdown-menu">
+                <a href="communities.html">Gaming Communities</a>
+                <a href="coming-soon.html">Coming Soon</a>
+            </div>
+        </div>
+
+        <a href="index.html#articles">ARTICLES</a>
+
+        <!-- ABOUT DROPDOWN -->
+        <div class="dropdown">
+            <a href="#" class="dropdown-trigger">ABOUT</a>
+
+            <div class="dropdown-menu">
+                <a href="about.html">About GAMERIM</a>
+                <a href="author.html">About ME & Contact</a>
+            </div>
+        </div>
+
+        <!-- SEARCH -->
+<div class="search-container">
+
+    <button class="search-toggle" aria-label="Open search">
+        ⌕
+    </button>
+
+    <form class="search-form" action="search.html" method="GET">
+
+        <input type="search" name="q" placeholder="Search..." aria-label="Search" autocomplete="off">
+
+        <div class="search-suggestions"></div>
+
+    </form>
+
+</div>
+
+    </nav>
+
+    <hr class="page-divider">
+
+    <!-- MAIN CONTENT -->
 
     <main>
 
         <section class="topic-page">
 
-    <div class="back-home">
-        <a href="index.html">← Back to Home</a>
-    </div>
+            <h2>Gaming Communities</h2>
 
-    <h2>Gaming Communities</h2>
             <p>
-                Gaming is more than an individual activity. It brings people
-                together, creates shared experiences, and gives rise to
-                communities built around common interests and identities.
+                Let's tackle the What, How and Why in Gaming Communties with Sociology
             </p>
-        <div class="topic-articles">
 
-    
+          <div class="topic-articles">
 
     <article class="featured-article">
 
-
         <h3>
-            
-                First Article in the writing... Coming soon 4.12.2026
-            
+            <a href="article.html">
+                Do We Miss the Game or the Community?
+            </a>
         </h3>
 
-        <p class="article-meta">Coming Soon · GAMERIM</p>
+        <p class="featured-description">
+            Human Behaviour in Virtual Environments: Nostalgia and Social Belonging
+        </p>
+
+        <p class="article-meta">4.12.2026</p>
+
+        <a href="article.html" class="read-more">READ ARTICLE →</a>
 
     </article>
 
+</div>
+
+            <div class="back-home">
+                <a href="index.html">← Back to Home</a>
+            </div>
+
+        </section>
+
     </main>
+
+    <!-- FOOTER -->
 
     <footer>
         <p>© 2026 Reem Hamdan. All rights reserved.</p>
-        <p>GAMERIM · VIDEO GAMES · SOCIETY · CULTURE</p>
+        <p>GAMERIM</p>
     </footer>
 
+    <script>
+    const searchToggle = document.querySelector(".search-toggle");
+    const searchContainer = document.querySelector(".search-container");
+    const searchInput = searchContainer.querySelector("input");
+    const suggestionsBox = document.querySelector(".search-suggestions");
+
+    const suggestions = [
+        "Gaming Communities",
+        "Gaming Subculture",
+        "Video Games",
+        "Society",
+        "Gaming and Identity",
+        "Social Identity",
+        "Sociology of Gaming",
+        "Online Communities"
+    ];
+
+    searchToggle.addEventListener("click", function () {
+        searchContainer.classList.toggle("active");
+
+        if (searchContainer.classList.contains("active")) {
+            searchInput.focus();
+        } else {
+            suggestionsBox.innerHTML = "";
+        }
+    });
+
+    searchInput.addEventListener("input", function () {
+        const typedText = searchInput.value.toLowerCase().trim();
+
+        suggestionsBox.innerHTML = "";
+
+        if (typedText.length < 2) {
+            return;
+        }
+
+        const matches = suggestions.filter(item =>
+            item.toLowerCase().includes(typedText)
+        );
+
+        matches.forEach(item => {
+            const suggestion = document.createElement("div");
+            suggestion.classList.add("suggestion-item");
+            suggestion.textContent = item;
+
+            suggestion.addEventListener("click", function () {
+                searchInput.value = item;
+                suggestionsBox.innerHTML = "";
+                searchInput.form.submit();
+            });
+
+            suggestionsBox.appendChild(suggestion);
+        });
+    });
+</script>
+
+<script>
+
+/* MOBILE DROPDOWN MENUS */
+
+document.querySelectorAll(".dropdown-trigger").forEach(trigger => {
+
+    trigger.addEventListener("click", function(event) {
+
+        if (window.innerWidth <= 600) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            const currentDropdown = this.parentElement;
+
+            /* CLOSE OTHER DROPDOWNS */
+
+            document.querySelectorAll(".dropdown").forEach(dropdown => {
+
+                if (dropdown !== currentDropdown) {
+                    dropdown.classList.remove("open");
+                }
+
+            });
+
+            /* TOGGLE CLICKED DROPDOWN */
+
+            currentDropdown.classList.toggle("open");
+
+        }
+
+    });
+
+});
+
+
+/* CLOSE DROPDOWNS WHEN TAPPING OUTSIDE */
+
+document.addEventListener("click", function(event) {
+
+    if (window.innerWidth <= 600) {
+
+        if (!event.target.closest(".dropdown")) {
+
+            document.querySelectorAll(".dropdown").forEach(dropdown => {
+                dropdown.classList.remove("open");
+            });
+
+        }
+
+    }
+
+});
+
+</script>
 </body>
 </html>

@@ -5,97 +5,273 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Beyond the Screen | GAMERIM</title>
+    <title>Do We Miss the Game or the Community? | GAMERIM</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
     <div class="home-trigger">
-    <a href="#home">Back To Top</a>
-</div>
+        <a href="#home">Back To Top</a>
+    </div>
+
+    <!-- HEADER -->
 
     <header id="home">
+
         <div class="brand">
             <h1>GAMERIM</h1>
-            <p>VIDEO GAMES · SOCIETY · CULTURE</p>
+            <p>GAMING SUBCULTURE · BLOG</p>
         </div>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="index.html#articles">Articles</a>
-            <a href="index.html#topics">Topics</a>
-            <a href="index.html#about">About</a>
-        </nav>
+        <div class="publication-note">
+            <p>New article every Friday.</p>
+        </div>
+
     </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="main-nav">
+
+        <div class="dropdown">
+            <a href="#" class="dropdown-trigger">TOPICS</a>
+
+            <div class="dropdown-menu">
+                <a href="communities.html">Gaming Communities</a>
+                <a href="coming-soon.html">Coming Soon</a>
+            </div>
+        </div>
+
+        <a href="index.html#articles">ARTICLES</a>
+
+        <div class="dropdown">
+            <a href="#" class="dropdown-trigger">ABOUT</a>
+
+            <div class="dropdown-menu">
+                <a href="about.html">About GAMERIM</a>
+                <a href="author.html">About Me & Contact</a>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <button class="search-toggle" aria-label="Open search">⌕</button>
+
+            <form class="search-form" action="search.html" method="GET">
+                <input type="search" name="q" placeholder="Search..." aria-label="Search" autocomplete="off">
+                <div class="search-suggestions"></div>
+            </form>
+        </div>
+
+    </nav>
+
+    <hr class="page-divider">
+
+    <!-- MAIN CONTENT -->
 
     <main>
 
         <article class="article-page">
-            <a href="index.html" class="back-link">← Back Home</a>
+
+            <a href="index.html" class="back-link">← Back to Homepage</a>
 
             <p class="article-category">GAMING COMMUNITIES</p>
 
-            <p class="article-meta">COMING SOON · GAMERIM</p>
+            <h1 class="article-title">Do We Miss the Game or the Community?</h1>
+
+            <h2 class="article-subtitle">
+                Human Behaviour in Virtual Environments: Nostalgia and Social Belonging
+            </h2>
+
+            <p class="article-meta">4.12.2026</p>
 
             <hr>
 
-            <p>
-                This article is currently in development.
-                Research and ideas will appear here soon.
-            </p>
+            <div class="article-content">
+
+                <p>
+                    For the past two weeks, I've been playing Club Penguin Legacy.
+                    A few days later, I found myself joining its official and unofficial
+                    Discord servers out of instinct. One thing I kept noticing was how
+                    frequently players brought up nostalgia. "Remember when...",
+                    "I used to love this!" or "That was my favourite!" It got me thinking:
+                    if I'm enjoying the game as it is, why did I rush to join the Discord server?
+                </p>
+
+                <p>
+                    Around a decade ago, I was twelve, and Discord didn't exist yet.
+                    Being online in the game was practically my only way of connecting
+                    with my in-game friends. Even though in Club Penguin, for instance,
+                    I wasn't a "Member", and sometimes adding Members as friends felt
+                    intimidating... I still felt pretty cool! Whether we were gathering
+                    for coffee at the coffee shop, eating pizza, forming a band at the
+                    lighthouse, sled racing, matching at the DOJO (!!!) or helping each
+                    other collect stamps, I deeply felt my penguin character!
+                </p>
+
+                <p>
+                    Looking back, these weren't simply gameplay activities. They were
+                    the basic bare minimum social interaction. The game provided shared
+                    spaces where friendships could form, conversations could happen and
+                    players could develop a sense of belonging. In sociological terms,
+                    we can look at this through the lens of social belonging and
+                    collective identity.
+                </p>
+
+                <p>
+                    Fast-forward to today, almost every gaming community
+                    (no generalisation, of course) seems to have a Discord server.
+                    Players can interact through dedicated channels, voice calls,
+                    videos and shared images without even having to log into the game.
+                    Personally, I see Discord as a double-edged sword. I love being able
+                    to have personal conversations with players I've connected with,
+                    follow their achievements and stay updated even when I'm available
+                    to play. It keeps me part of the game without having to be in the game.
+                </p>
+
+                <p>
+                    Yet, that exact convenience makes me miss the old Club Penguin type
+                    of game experience (no shade). I remember feeling responsible for
+                    logging in because I wanted to see my friends. We'd come up with
+                    creative topics to talk about (trying to get past the "how are you /
+                    where are you from?" small talk) or adapt real-life games
+                    (like hide-and-seek) to spend time together in our
+                    <em>little virtual world</em>.
+                </p>
+
+                <p>
+                    I'd argue that gaming communities have changed, rather than evolved.
+                    Discord has obviously made social interaction less dependent on the
+                    game itself, as friendships develop beyond just in the virtual world
+                    of the game. However, it has also changed the role of the game as a
+                    social meeting place. Perhaps what I miss isn't just the gameplay,
+                    but the feeling of having to enter a shared virtual world to be with
+                    other people.
+                </p>
+
+                <p>
+                    So, do we miss the game or the community? Maybe the answer is both.
+                    While modern platforms like Discord make it easier to expand and
+                    maintain connections... the older virtual worlds offered something
+                    <em>different</em>: a shared space where social interaction was part
+                    of the gameplay itself.
+                </p>
+
+            </div>
 
         </article>
 
     </main>
 
+    <!-- FOOTER -->
+
     <footer>
+        <p>© 2026 Reem Hamdan. All rights reserved.</p>
         <p>GAMERIM</p>
     </footer>
 
+    <!-- MOBILE DROPDOWN MENU -->
+
     <script>
-    let hideTimer;
-    const button = document.querySelector(".home-trigger");
 
-    function checkScroll() {
-        document.body.classList.toggle("scrolled", window.scrollY > 100);
+        document.querySelectorAll(".dropdown-trigger").forEach(trigger => {
 
-        if (window.scrollY <= 100) {
-            button.classList.remove("show");
-            clearTimeout(hideTimer);
-        }
+            trigger.addEventListener("click", function(event) {
+
+                if (window.innerWidth <= 600) {
+
+                    event.preventDefault();
+
+                    const dropdown = this.parentElement;
+
+                    dropdown.classList.toggle("open");
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+    <!-- SEARCH BAR -->
+
+    <script>
+
+        const searchToggle = document.querySelector(".search-toggle");
+        const searchContainer = document.querySelector(".search-container");
+
+        searchToggle.addEventListener("click", function () {
+
+            searchContainer.classList.toggle("active");
+
+            if (searchContainer.classList.contains("active")) {
+                searchContainer.querySelector("input").focus();
+            }
+
+        });
+
+    </script>
+
+<script>
+
+/* BACK TO TOP BUTTON */
+
+const button = document.querySelector(".home-trigger");
+let phoneButtonVisible = false;
+
+/* HIDE WHEN READER RETURNS TO THE TOP */
+
+window.addEventListener("scroll", function() {
+
+    if (window.scrollY <= 100) {
+        button.classList.remove("show");
+        phoneButtonVisible = false;
     }
 
-    window.addEventListener("scroll", checkScroll);
-    checkScroll();
+});
 
-    document.addEventListener("mousemove", function (event) {
-        if (window.scrollY > 100 && event.clientY <= 5) {
+
+/* PHONE: TAP TO SHOW / TAP TO HIDE */
+
+document.addEventListener("touchstart", function(event) {
+
+    if (window.scrollY <= 100) {
+        button.classList.remove("show");
+        phoneButtonVisible = false;
+        return;
+    }
+
+    /* Don't toggle when tapping the button itself */
+
+    if (event.target.closest(".home-trigger")) {
+        return;
+    }
+
+    phoneButtonVisible = !phoneButtonVisible;
+
+    button.classList.toggle("show", phoneButtonVisible);
+
+}, { passive: true });
+
+
+/* COMPUTER: SHOW WHEN MOUSE REACHES THE TOP */
+
+document.addEventListener("mousemove", function(event) {
+
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+
+        if (window.scrollY > 100 && event.clientY <= 50) {
             button.classList.add("show");
-
-            clearTimeout(hideTimer);
-
-            hideTimer = setTimeout(function () {
-                button.classList.remove("show");
-            }, 3000);
-        }
-    });
-
-    document.addEventListener("touchstart", function () {
-        if (window.scrollY <= 100) {
+        } else {
             button.classList.remove("show");
-            clearTimeout(hideTimer);
-            return;
         }
 
-        button.classList.add("show");
+    }
 
-        clearTimeout(hideTimer);
+});
 
-        hideTimer = setTimeout(function () {
-            button.classList.remove("show");
-        }, 3000);
-    });
 </script>
-</body>
 
+</body>
 </html>

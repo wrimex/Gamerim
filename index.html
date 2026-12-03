@@ -1,199 +1,220 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
 
-\<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMERIM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<body>
 
+    <!-- HEADER -->
 
-<title>GAMERIM</title>
-<link rel="stylesheet" href="style.css">
+    <header id="home">
 
+        <div class="brand">
+            <h1>GAMERIM</h1>
+            <p>GAMING SUBCULTURE · BLOG</p>
+        </div>
 
-\</head>
+        <div class="publication-note">
+            <p>New article every Friday.</p>
+        </div>
 
-\<body>
-    <div class="home-trigger">
-    <a href="#home">Back To Top</a>
-</div>
+    </header>
 
+    <!-- INTRODUCTION -->
 
-<header id="home">
-    <div class="brand">
-        <h1>GAMERIM</h1>
-        <p>VIDEO GAMES · GAMERS · SUBCULTURE</p>
+    <div class="homepage-intro">
+        <p>I yap, and I like to think that you enjoy it.</p>
     </div>
-    <nav>
-    <a href="#topics">Topics</a>
-    <a href="#articles">Articles</a>
+
+ <!-- NAVIGATION -->
+
+<nav class="main-nav">
+
+    <!-- TOPICS DROPDOWN -->
     <div class="dropdown">
-    <a href="#about">About</a>
+        <a href="#" class="dropdown-trigger">TOPICS</a>
 
-    <div class="dropdown-menu">
-        <a href="#about">GAMERIM</a>
-        <a href="#author">THE AUTHOR</a>
-        <a href="#contact">CONTACT</a>
+        <div class="dropdown-menu">
+            <a href="communities.html">Gaming Communities</a>
+            <a href="coming-soon.html">Coming Soon</a>
+        </div>
     </div>
+
+    <a href="#articles">ARTICLES</a>
+
+    <!-- ABOUT DROPDOWN -->
+    <div class="dropdown">
+        <a href="#" class="dropdown-trigger">ABOUT</a>
+
+        <div class="dropdown-menu">
+            <a href="about.html">About GAMERIM</a>
+            <a href="author.html">About ME & Contact</a>
+        </div>
+    </div>
+
+   <!-- SEARCH -->
+<div class="search-container">
+
+    <button class="search-toggle" aria-label="Open search">
+        ⌕
+    </button>
+
+    <form class="search-form" action="search.html" method="GET">
+
+        <input type="search" name="q" placeholder="Search..." aria-label="Search" autocomplete="off">
+
+        <div class="search-suggestions"></div>
+
+    </form>
+
 </div>
 
 </nav>
-</header>
 
-<main>
+<hr class="page-divider">
+   
+<!-- MAIN CONTENT -->
 
+    <main>
 
-    <section class="topics" id="topics">
-        <h2>Explore Topics</h2>
+     <main>
 
-        <div class="topic-grid">
+    <!-- FEATURED ARTICLE -->
 
-    <a href="communities.html" class="topic">
-        <h3>Gaming Communities</h3>
-        <p>Identity, belonging, interaction, and player culture.</p>
-    </a>
+    <!-- FEATURED ARTICLE -->
 
-    <a href="corporations.html" class="topic">
-        <h3>Gaming Corporations</h3>
-        <p>Power, business, labor, and the gaming industry.</p>
-    </a>
+<section class="articles" id="articles">
 
-    <a href="digital-culture.html" class="topic">
-        <h3>Digital Culture</h3>
-        <p>Technology, society, and everyday gaming life.</p>
-    </a>
-
-        </div>
-    </section>
-
-    <section class="articles" id="articles">
-
-    <h2>Latest Articles</h2>
+    <p class="featured-label">LATEST FROM GAMERIM</p>
 
     <article class="featured-article">
 
         <p class="article-category">GAMING COMMUNITIES</p>
 
-     <h3>
-        First Article in the writing... Coming soon 4.12.2026
-    
-    </h3>
+        <h2>
+            <a href="article.html">
+                Do We Miss the Game or the Community?
+            </a>
+        </h2>
 
+        <p class="featured-description">
+            Human Behaviour in Virtual Environments: Nostalgia and Social Belonging
+        </p>
 
-        <p class="article-meta">Coming Soon · GAMERIM</p>
+        <p class="article-meta">4.12.2026</p>
+
+        <a href="article.html" class="read-more">READ ARTICLE →</a>
 
     </article>
 
 </section>
-    
 
-<section class="about" id="about">
-
-    <h2>ABOUT</h2>
-    <h3>GAMERIM</h3>
-
-    <p>
-    GAMERIM is a personal blog where I explore video games through three main topics: communities, corporations, and digital culture.
-
-    As for the name, I chose RIM for the pun... It's a different spelling of my name, but it’s also the opposite of “the centre”.
-
-    I liked this idea because I want to look at video games beyond the games themselves, connecting them to people, companies, and different parts of our everyday lives. After all, they overlap, connect, and shape one another.
-    </p>
-
-    <div class="author" id="author">
-        
-
-        <h2>The Author</h2>
-
-        <h3>Reem Hamdan</h3>
-
-        <p> 
-            Hi there! I'm an MA student in Sociology, with a BA in the same field and a not-so-secret love for video games.
-
-            I'm fascinated by gaming communities, player experiences, and the companies shaping the industry.
-
-            GAMERIM is where I bring together academic interests, personal observations, and probably an unhealthy amount of gaming-related opinions.
-
-        Consider this my little corner to yap about my thoughts, share my questions, and analyse all things video games.
-        </p>
-
-    </div>
-
-    <div class="contact" id="contact">
-
-        <h2>Contact</h2>
-
-        <p>
-            Have a question, an idea, or an interesting perspective
-            to share?
-        </p>
-    <p>Get in touch: <a href="mailto:reeemhamdan@outlook.com
-">reeemhamdan@outlook.com
-</a>
-    </p>
-    </div>
-
-</section>
 </main>
 
-<footer>
-    <p>GAMERIM</p>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
     <p>© 2026 Reem Hamdan. All rights reserved.</p>
+    <p>GAMERIM</p>
 </footer>
 
 <script>
-    let hideTimer;
-    const button = document.querySelector(".home-trigger");
+    const searchToggle = document.querySelector(".search-toggle");
+    const searchContainer = document.querySelector(".search-container");
+    const searchInput = searchContainer.querySelector("input");
+    const suggestionsBox = document.querySelector(".search-suggestions");
 
-    function checkScroll() {
-        document.body.classList.toggle("scrolled", window.scrollY > 100);
+    const suggestions = [
+        "Gaming Communities",
+        "Gaming Subculture",
+        "Video Games",
+        "Society",
+        "Gaming and Identity",
+        "Social Identity",
+        "Sociology of Gaming",
+        "Online Communities"
+    ];
 
-        if (window.scrollY <= 100) {
-            button.classList.remove("show");
-            clearTimeout(hideTimer);
-        }
-    }
+    searchToggle.addEventListener("click", function () {
+        searchContainer.classList.toggle("active");
 
-    window.addEventListener("scroll", checkScroll);
-    checkScroll();
-
-    document.addEventListener("mousemove", function (event) {
-        if (window.scrollY > 100 && event.clientY <= 5) {
-            button.classList.add("show");
-
-            clearTimeout(hideTimer);
-
-            hideTimer = setTimeout(function () {
-                button.classList.remove("show");
-            }, 3000);
+        if (searchContainer.classList.contains("active")) {
+            searchInput.focus();
+        } else {
+            suggestionsBox.innerHTML = "";
         }
     });
 
-    document.addEventListener("touchstart", function () {
-        if (window.scrollY <= 100) {
-            button.classList.remove("show");
-            clearTimeout(hideTimer);
+    searchInput.addEventListener("input", function () {
+        const typedText = searchInput.value.toLowerCase().trim();
+
+        suggestionsBox.innerHTML = "";
+
+        if (typedText.length < 2) {
             return;
         }
 
-        button.classList.add("show");
+        const matches = suggestions.filter(item =>
+            item.toLowerCase().includes(typedText)
+        );
 
-        clearTimeout(hideTimer);
+        matches.forEach(item => {
+            const suggestion = document.createElement("div");
+            suggestion.classList.add("suggestion-item");
+            suggestion.textContent = item;
 
-        hideTimer = setTimeout(function () {
-            button.classList.remove("show");
-        }, 3000);
-    });
-        /* MOBILE ABOUT DROPDOWN */
+            suggestion.addEventListener("click", function () {
+                searchInput.value = item;
+                searchInput.form.submit();
+            });
 
-    const dropdown = document.querySelector(".dropdown");
-    const dropdownLink = dropdown.querySelector(":scope > a");
-
-    dropdownLink.addEventListener("click", function (event) {
-        if (window.innerWidth <= 768) {
-            event.preventDefault();
-            dropdown.classList.toggle("open");
-        }
+            suggestionsBox.appendChild(suggestion);
+        });
     });
 </script>
-\</body>
 
-\</html>
+<script>
+
+/* DROPDOWN MENUS */
+
+document.querySelectorAll(".dropdown-trigger").forEach(trigger => {
+
+    trigger.addEventListener("click", function(event) {
+
+        if (window.innerWidth <= 600) {
+
+            event.preventDefault();
+
+            const currentDropdown = this.parentElement;
+
+            /* CLOSE ALL OTHER DROPDOWNS */
+
+            document.querySelectorAll(".dropdown").forEach(dropdown => {
+
+                if (dropdown !== currentDropdown) {
+                    dropdown.classList.remove("open");
+                }
+
+            });
+
+            /* TOGGLE THE CLICKED DROPDOWN */
+
+            currentDropdown.classList.toggle("open");
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

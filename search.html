@@ -1,0 +1,161 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>Search | GAMERIM\</title>     \<link rel="stylesheet" href="style.css"> \</head>
+
+\<body>
+
+```
+<!-- HEADER -->
+
+<header id="home">
+    <div class="brand">
+        <h1>GAMERIM</h1>
+        <p>GAMING SUBCULTURE · BLOG</p>
+    </div>
+
+    <div class="publication-note">
+        <p>New article every Friday.</p>
+    </div>
+</header>
+
+<!-- SEARCH RESULTS -->
+
+<main class="search-results-page">
+
+    <a href="index.html" class="back-link">← Back to Homepage</a>
+
+    <h2>Search Results</h2>
+
+    <p id="search-query"></p>
+
+    <div id="results"></div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 Reem Hamdan. All rights reserved.</p>
+    <p>GAMERIM</p>
+</footer>
+
+<script>
+
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get("q");
+
+    const queryDisplay = document.getElementById("search-query");
+    const resultsContainer = document.getElementById("results");
+
+    const pages = [
+        "index.html",
+        "article.html",
+        "communities.html",
+        "coming-soon.html",
+        "about.html",
+        "author.html"
+    ];
+
+    async function searchWebsite() {
+
+        if (!query || query.trim() === "") {
+            queryDisplay.textContent = "Please enter something to search for.";
+            return;
+        }
+
+        const searchWords = query.toLowerCase().trim().split(/\s+/);
+
+        queryDisplay.textContent = 'You searched for: "' + query + '"';
+
+        resultsContainer.textContent = "Searching...";
+
+        const matches = [];
+
+        for (const page of pages) {
+
+            try {
+
+                const response = await fetch(page);
+
+                if (!response.ok) continue;
+
+                const html = await response.text();
+
+                const parser = new DOMParser();
+                const documentPage = parser.parseFromString(html, "text/html");
+
+                const pageTitle = documentPage.title;
+
+                const content = documentPage.body.cloneNode(true);
+
+                content.querySelectorAll("script, style, nav, header, footer").forEach(element => {
+                    element.remove();
+                });
+
+                const pageText = content.textContent.replace(/\s+/g, " ").trim();
+
+                const searchableText = (pageTitle + " " + pageText).toLowerCase();
+
+                const found = searchWords.every(word =>
+                    searchableText.includes(word)
+                );
+
+                if (found) {
+
+                    matches.push({
+                        title: pageTitle,
+                        url: page,
+                        text: pageText
+                    });
+
+                }
+
+            } catch (error) {
+                console.log("Could not search:", page);
+            }
+
+        }
+
+        resultsContainer.innerHTML = "";
+
+        if (matches.length === 0) {
+
+            resultsContainer.textContent = "No results found. Try another search.";
+
+            return;
+
+        }
+
+        matches.forEach(match => {
+
+            const result = document.createElement("div");
+            result.className = "search-result";
+
+            const heading = document.createElement("h3");
+            const link = document.createElement("a");
+
+            link.href = match.url;
+            link.textContent = match.title;
+
+            heading.appendChild(link);
+
+            const description = document.createElement("p");
+            description.textContent = match.text.substring(0, 250) + "...";
+
+            result.appendChild(heading);
+            result.appendChild(description);
+
+            resultsContainer.appendChild(result);
+
+        });
+
+    }
+
+    searchWebsite();
+
+</script>
+
+\</body>
+\</html>
